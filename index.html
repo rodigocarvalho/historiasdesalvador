@@ -323,7 +323,7 @@ document.querySelectorAll('.fatos .w>div').forEach(function(d){cio.observe(d)});
 // barra de progresso
 var pr=document.getElementById('prog');
 window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-var U_LIVRO="https://pay.cakto.com.br/35965no_1379324",U_KIT1490="https://pay.cakto.com.br/382279i_1448679",U_KIT990="https://pay.cakto.com.br/4k5j5ks_1448679";
+var U_LIVRO="https://pay.cakto.com.br/35965no_1379324",U_KIT1490="https://pay.cakto.com.br/3fk6i5m_1448844",U_KIT990="https://pay.cakto.com.br/35tmp2g_1448844";
 var bump=document.getElementById('bump'),tot=document.getElementById('tot'),p1=document.getElementById('pop1');
 function bOn(){return bump.classList.contains('on')}
 function upd(){var on=bOn();bump.setAttribute('aria-checked',on);tot.innerHTML=on?'Livro + Kit: <b>R$ 34,80</b>':''}
@@ -331,7 +331,7 @@ function tg(){bump.classList.toggle('on');upd()}
 bump.addEventListener('click',tg);bump.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tg()}});
 function go(u){window.location.href=u}
 function hide(){p1.classList.remove('on')}
-document.querySelectorAll('[data-comprar]').forEach(function(b){b.addEventListener('click',function(){if(bOn()){go(U_KIT1490);return}p1.classList.add('on')})});
+document.querySelectorAll('[data-comprar]').forEach(function(b){b.addEventListener('click',function(){if(!b.closest('#comprar')){document.getElementById('comprar').scrollIntoView({behavior:'smooth',block:'start'});return}if(bOn()){go(U_KIT1490);return}p1.classList.add('on')})});
 document.getElementById('pyes').addEventListener('click',function(){go(U_KIT990)});
 document.getElementById('pno').addEventListener('click',function(){go(U_LIVRO)});
 document.querySelector('[data-pclose="1"]').addEventListener('click',hide);
